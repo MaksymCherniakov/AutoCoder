@@ -16,7 +16,7 @@ jobs:
       - name: Make script executable
         run: chmod +x ./scripts/script.sh
 
-      - name: Generate Code with ChatGPT
+      - name: Generate Code with Claude
         id: generate_code
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
