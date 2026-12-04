@@ -19,7 +19,7 @@ fetch_issue_details() {
 }
 
 # Function to send prompt to the Claude 
-send_prompt_to_chatgpt() {
+send_prompt_to_anthropic() {
 curl -s -X POST "https://api.anthropic.com/v1/messages" \
     -H "x-api-key: $OPENAI_API_KEY" \
     -H "Content-Type: application/json" \
@@ -48,17 +48,17 @@ if [[ -z "$ISSUE_BODY" ]]; then
     exit 1
 fi
 
-# Define clear, additional instructions for GPT regarding the response format
+# Define clear, additional instructions for Anthropic regarding the response format
 INSTRUCTIONS="Based on the description below, please generate a JSON object where the keys represent file paths and the values are the corresponding code snippets for a production-ready application. The response should be a valid strictly JSON object without any additional formatting, markdown, or characters outside the JSON structure."
 
 # Combine the instructions with the issue body to form the full prompt
 FULL_PROMPT="$INSTRUCTIONS\n\n$ISSUE_BODY"
 
-# Prepare the messages array for the ChatGPT API, including the instructions
+# Prepare the messages array for the Anthropic API, including the instructions
 MESSAGES_JSON=$(jq -n --arg body "$FULL_PROMPT" '[{"role": "user", "content": $body}]')
 
-# Send the prompt to the ChatGPT model
-RESPONSE=$(send_prompt_to_chatgpt)
+# Send the prompt to the Anthropic model
+RESPONSE=$(send_prompt_to_anthropic)
 
 if [[ -z "$RESPONSE" ]]; then
     echo "No response received from the OpenAI API."
