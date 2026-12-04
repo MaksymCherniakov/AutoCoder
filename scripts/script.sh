@@ -18,12 +18,13 @@ fetch_issue_details() {
          "https://api.github.com/repos/$REPOSITORY/issues/$ISSUE_NUMBER"
 }
 
-# Function to send prompt to the ChatGPT model (OpenAI API)
+# Function to send prompt to the Claude 
 send_prompt_to_chatgpt() {
-curl -s -X POST "https://api.openai.com/v1/chat/completions" \
-    -H "Authorization: Bearer $OPENAI_API_KEY" \
+curl -s -X POST "https://api.anthropic.com/v1/messages" \
+    -H "x-api-key: $OPENAI_API_KEY" \
     -H "Content-Type: application/json" \
-    -d "{\"model\": \"gpt-4o-mini\", \"messages\": $MESSAGES_JSON, \"max_tokens\": 3000}"
+    -H "anthropic-version: 2023-06-01" \
+    -d "{\"model\": \"claude-haiku-5-5\", \"messages\": $MESSAGES_JSON, \"max_tokens\": 3000}"
 }
 
 
@@ -66,7 +67,7 @@ fi
 
 # Extract the JSON dictionary from the response
 # Make sure that the extracted content is valid JSON
-FILES_JSON=$(echo "$RESPONSE" | jq -e '.choices[0].message.content | fromjson' 2> /dev/null)
+FILES_JSON=$(echo "$RESPONSE" | jq -e '.content[0].text | fromjson' 2> /dev/null)
 
 if [[ -z "$FILES_JSON" ]]; then
     echo "No valid JSON dictionary found in the response or the response was not valid JSON. Please rerun the job."
