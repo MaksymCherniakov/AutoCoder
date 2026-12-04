@@ -24,7 +24,7 @@ curl -s -X POST "https://api.anthropic.com/v1/messages" \
     -H "x-api-key: $OPENAI_API_KEY" \
     -H "Content-Type: application/json" \
     -H "anthropic-version: 2023-06-01" \
-    -d "{\"model\": \"claude-haiku-5-5\", \"messages\": $MESSAGES_JSON, \"max_tokens\": 3000}"
+    -d "{\"model\": \"claude-haiku-5-5\", \"messages\": $MESSAGES_JSON, \"max_tokens\": 10000}"
 }
 
 
@@ -67,7 +67,7 @@ fi
 
 # Extract the JSON dictionary from the response
 # Make sure that the extracted content is valid JSON
-FILES_JSON=$(echo "$RESPONSE" | jq -e '.content[0].text | fromjson' 2> /dev/null)
+FILES_JSON=$(echo "$RESPONSE" | jq -e '.content[] | select(.type == "text") | .text | fromjson' 2> /dev/null)
 
 if [[ -z "$FILES_JSON" ]]; then
     echo "No valid JSON dictionary found in the response or the response was not valid JSON. Please rerun the job."
