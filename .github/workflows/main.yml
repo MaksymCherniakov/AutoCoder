@@ -28,21 +28,21 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: ./scripts/script.sh ${{ env.GITHUB_TOKEN }} ${{ env.REPOSITORY }} ${{ env.ISSUE_NUMBER }} ${{ env.OPENAI_API_KEY }}
 
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: autocoder-artifact
-          path: autocoder-bot
+      # - name: Upload Artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: autocoder-artifact
+      #     path: autocoder-bot
 
-      - name: Download Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: autocoder-artifact
-          path: autocoder-artifact
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+      # - name: Download Artifact
+      #   uses: actions/download-artifact@v4
+      #   with:
+      #     name: autocoder-artifact
+      #     path: autocoder-artifact
+      #     github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Display Generated Code using the ls command
-        run: ls -R autocoder-artifact
+      # - name: Display Generated Code using the ls command
+      #   run: ls -R autocoder-artifact
 
       - name: Commit generated code
         run: |
