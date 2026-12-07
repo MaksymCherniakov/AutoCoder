@@ -1,0 +1,39 @@
+# Version control
+.git
+.gitignore
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Tests and tooling
+tests/
+
+# Docker and documentation files not needed in the image
+Dockerfile
+.dockerignore
+docker-compose*.yml
+README.md
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
